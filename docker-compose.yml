@@ -1,0 +1,14 @@
+services:
+  plombery:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      TZ: Asia/Shanghai
+      DATA_PATH: /app/data
+      DATABASE_URL: sqlite:////app/data/plombery.db
+    volumes:
+      - ./data:/app/data
+    cpus: "${PLOMBERY_CPU_LIMIT:-1.0}"
+    mem_limit: "${PLOMBERY_MEMORY_LIMIT:-2g}"
+    memswap_limit: "${PLOMBERY_MEMORY_LIMIT:-2g}"

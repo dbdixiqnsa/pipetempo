@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* sonner: place the toast close button at the top-left corner
+   (default is top-right; higher-specificity selector beats sonner's) */
+[data-sonner-toaster] [data-sonner-toast] [data-close-button] {
+  top: 8px;
+  left: 8px;
+  right: auto;
+}
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 245 58% 51%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 240 60% 96%;
+    --accent-foreground: 243 75% 40%;
+    --destructive: 347 77% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 56% 40%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --danger: 347 77% 50%;
+    --danger-foreground: 0 0% 100%;
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 245 58% 51%;
+    --radius: 0.75rem;
+    --shadow-soft: 0 1px 2px rgba(15,23,42,.04), 0 1px 3px rgba(15,23,42,.04);
+    --shadow-card: 0 1px 2px rgba(15,23,42,.04), 0 4px 12px rgba(15,23,42,.06);
+    --shadow-popover: 0 4px 8px rgba(15,23,42,.06), 0 12px 28px rgba(15,23,42,.10);
+    --shadow-hover: 0 2px 4px rgba(15,23,42,.05), 0 8px 20px rgba(15,23,42,.08);
+  }
+  .dark {
+    --background: 222 47% 7%;
+    --foreground: 210 40% 96%;
+    --card: 222 40% 10%;
+    --card-foreground: 210 40% 96%;
+    --popover: 222 40% 10%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 243 75% 67%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 217 33% 14%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 217 33% 14%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 240 50% 20%;
+    --accent-foreground: 243 75% 80%;
+    --destructive: 347 77% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 56% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 55%;
+    --warning-foreground: 0 0% 100%;
+    --danger: 347 77% 55%;
+    --danger-foreground: 0 0% 100%;
+    --info: 199 89% 55%;
+    --info-foreground: 0 0% 100%;
+    --border: 217 33% 18%;
+    --input: 217 33% 18%;
+    --ring: 243 75% 67%;
+    --shadow-card: 0 1px 2px rgba(0,0,0,.3), 0 4px 12px rgba(0,0,0,.35);
+    --shadow-popover: 0 4px 8px rgba(0,0,0,.35), 0 12px 28px rgba(0,0,0,.45);
+    --shadow-hover: 0 2px 4px rgba(0,0,0,.3), 0 8px 20px rgba(0,0,0,.4);
+  }
+  .dark { color-scheme: dark; }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss1';
+  }
+  :where(code, pre, .font-mono) { font-variant-ligatures: none; }
+  .tnum { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  /* keep the arrow-link affordance used by RunsList */
+  a.link--arrow { position: relative; }
+  a.link--arrow::after {
+    content: '→'; opacity: 0; position: absolute;
+    transform: translateX(-2px); margin-left: 2px;
+    transition: transform .2s ease, opacity .2s ease;
+  }
+  a.link--arrow:hover::after { opacity: 1; transform: translateX(3px); }
+  a { @apply underline-offset-2; }
+}

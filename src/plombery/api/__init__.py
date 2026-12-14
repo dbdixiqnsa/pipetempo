@@ -1,0 +1,23 @@
+from fastapi import FastAPI
+
+from plombery._version import __version__
+from plombery.websocket import asgi
+from plombery.api.middlewares import SPAStaticFiles, setup_cors
+from plombery.api.routers import pipelines, resources, runs
+
+
+API_PREFIX = "/api"
+
+app = FastAPI(title="PipeTempo", version=__version__, redirect_slashes=False)
+
+# Mount the websocket before the other middlewares
+# to avoid conflicts
+app.mount("/ws", asgi, name="socket")
+
+setup_cors(app)
+
+app.include_router(pipelines.router, prefix=API_PREFIX)
+app.include_router(runs.router, prefix=API_PREFIX)
+app.include_router(resources.router, prefix=API_PREFIX)
+
+app.mount("/", SPAStaticFiles(api_prefix=API_PREFIX))

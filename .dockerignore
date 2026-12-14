@@ -1,0 +1,17 @@
+**
+!frontend/
+!frontend/**
+frontend/node_modules/
+frontend/dist/
+frontend/.env*
+!src/
+!src/**
+src/plombery/static/
+**/__pycache__/
+**/*.pyc
+**/*.egg-info/
+!pyproject.toml
+!requirements-extras.txt
+!README.md
+!MANIFEST.in
+!LICENSE

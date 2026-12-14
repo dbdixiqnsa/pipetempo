@@ -1,0 +1,20 @@
+# 预装的常用 Python 依赖，供上传的流水线脚本使用。
+# 这些库在 linux/amd64 上均有预编译 wheel，构建时无需编译工具链。
+# 如需固定版本以增强可复现性，可把 >= 改成 ==。
+
+# --- 数据处理 + Office ---
+pandas>=2.0
+numpy>=1.24
+openpyxl>=3.1        # 读写 .xlsx
+xlsxwriter>=3.1      # 写 .xlsx
+xlrd>=2.0            # 读老式 .xls
+
+# --- HTTP / API 请求 ---
+requests>=2.31
+aiohttp>=3.9         # 异步 HTTP（httpx 已是 plombery 核心依赖）
+
+# --- 数据库驱动 ---
+psycopg2-binary>=2.9 # PostgreSQL（自带 libpq）
+pymysql>=1.1         # MySQL / MariaDB
+pymongo>=4.6         # MongoDB
+redis>=5.0           # Redis
